@@ -1,16 +1,16 @@
 import java.util.Locale;
 import java.util.Scanner;
 
-public class Task4 {
+public class CentralCityFinder {
 
-    // formula to calculate distance between two coordinates
+    
     public static double distance(double x1, double y1, double x2, double y2) {
         return Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        // noktalı sayıları doğru okuması için
+        
         sc.useLocale(Locale.US);
 
         System.out.print("Enter the number of cities: ");
@@ -18,17 +18,17 @@ public class Task4 {
 
         double[][] coords = new double[num][2];
 
-        // read x and y for each city
+        
         System.out.println("Enter the coordinates of the cities:");
         for (int i = 0; i < num; i++) {
-            coords[i][0] = sc.nextDouble(); // x
-            coords[i][1] = sc.nextDouble(); // y
+            coords[i][0] = sc.nextDouble(); 
+            coords[i][1] = sc.nextDouble(); 
         }
 
         int centralIndex = 0;
         double minDistance = Double.MAX_VALUE;
 
-        // compute sum of distances from each city to all others
+        
         for (int i = 0; i < num; i++) {
             double currentSum = 0;
             for (int j = 0; j < num; j++) {
@@ -37,7 +37,7 @@ public class Task4 {
                 }
             }
 
-            // find the minimum sum
+            
             if (currentSum < minDistance) {
                 minDistance = currentSum;
                 centralIndex = i;
